@@ -7,16 +7,19 @@
   --card: #fbfaf6;
   --ink: #141413;
   --ink-2: #45443f;
-  --muted: #86837a;
+  --muted: #65625a;
   --line: rgba(20, 20, 19, 0.1);
   --line-strong: rgba(20, 20, 19, 0.2);
   --accent: #ff4f1f;
-  --accent-ink: #ffffff;
+  --accent-ink: #141413;
+  --accent-text: #b83209;
   --accent-soft: rgba(255, 79, 31, 0.12);
   --blue: #2f5bff;
   --invert-bg: #141413;
   --invert-ink: #f3f0e8;
   --invert-muted: #a19e95;
+  --invert-accent: #ff4f1f;
+  --invert-error: #ff7a7a;
   --invert-line: rgba(243, 240, 232, 0.14);
   --shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 24px rgba(20, 20, 19, 0.06);
 
@@ -39,15 +42,18 @@
     --card: #19191c;
     --ink: #f2f0ea;
     --ink-2: #bdbab1;
-    --muted: #7d7a72;
+    --muted: #8c897f;
     --line: rgba(255, 255, 255, 0.08);
     --line-strong: rgba(255, 255, 255, 0.18);
     --accent: #ff6a3d;
+    --accent-text: #ff6a3d;
     --accent-soft: rgba(255, 106, 61, 0.14);
     --blue: #7c95ff;
     --invert-bg: #f2f0ea;
     --invert-ink: #141413;
     --invert-muted: #5f5d57;
+    --invert-accent: #a82c06;
+    --invert-error: #b3261e;
     --invert-line: rgba(20, 20, 19, 0.14);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     color-scheme: dark;
@@ -60,15 +66,18 @@
   --card: #19191c;
   --ink: #f2f0ea;
   --ink-2: #bdbab1;
-  --muted: #7d7a72;
+  --muted: #8c897f;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.18);
   --accent: #ff6a3d;
+  --accent-text: #ff6a3d;
   --accent-soft: rgba(255, 106, 61, 0.14);
   --blue: #7c95ff;
   --invert-bg: #f2f0ea;
   --invert-ink: #141413;
   --invert-muted: #5f5d57;
+  --invert-accent: #a82c06;
+  --invert-error: #b3261e;
   --invert-line: rgba(20, 20, 19, 0.14);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
@@ -129,7 +138,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -222,6 +231,11 @@ button {
 .nav-links a.is-active {
   color: var(--ink);
   background: var(--surface);
+}
+
+/* Wide screens have the "Let's talk" button instead */
+.nav-contact {
+  display: none;
 }
 
 .nav-actions {
@@ -478,7 +492,7 @@ button {
 }
 
 .tile-intro h1 em {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 1.08em;
 }
 
@@ -585,7 +599,7 @@ button {
 }
 
 .tile-accent .tile-label {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--accent-ink);
 }
 
 .stat-num {
@@ -623,16 +637,12 @@ button {
 }
 
 .stack-line em {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .chip-rows {
   display: grid;
   gap: 8px;
-}
-
-.chip-track.reverse {
-  animation-direction: reverse;
 }
 
 .chip-scroll {
@@ -641,11 +651,36 @@ button {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-.chip-track {
+.chip-track,
+.marquee-track {
   display: flex;
+}
+
+/* Each set fills at least the visible width and carries its own trailing gap,
+   so moving by exactly one set (-100%) loops without a jump or a blank */
+.chip-set,
+.marquee-set {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100%;
+  animation: slide 30s linear infinite;
+}
+
+.chip-set {
   gap: 8px;
-  width: max-content;
-  animation: slide 26s linear infinite;
+  padding-right: 8px;
+  animation-duration: 26s;
+}
+
+.marquee-set {
+  gap: 32px;
+  padding-right: 32px;
+}
+
+.chip-track.reverse .chip-set {
+  animation-direction: reverse;
 }
 
 .chip-track span {
@@ -664,14 +699,14 @@ button {
   border-color: transparent;
 }
 
-.tile-stack:hover .chip-track,
-.marquee:hover .marquee-track {
+.tile-stack:hover .chip-set,
+.marquee:hover .marquee-set {
   animation-play-state: paused;
 }
 
 @keyframes slide {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
   }
 }
 
@@ -716,14 +751,6 @@ button {
   margin-left: -2%;
 }
 
-.marquee-track {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  width: max-content;
-  animation: slide 30s linear infinite;
-}
-
 .marquee-track span {
   font-size: clamp(1.6rem, 3.6vw, 2.6rem);
   font-weight: 800;
@@ -762,7 +789,7 @@ button {
 .kicker {
   font-family: var(--f-mono);
   font-size: 0.78rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .h2 {
@@ -773,7 +800,7 @@ button {
 }
 
 .h2 em {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Scroll reveal */
@@ -835,7 +862,7 @@ button {
 }
 
 .service:hover .service-no {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .service h3 {
@@ -1249,7 +1276,7 @@ button {
 }
 
 .job summary:hover .job-role {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .job-body {
@@ -1276,7 +1303,7 @@ button {
   font-size: 0.74rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .job-stint ~ .job-stint {
@@ -1388,7 +1415,7 @@ button {
 .edu-years {
   font-family: var(--f-mono);
   font-size: 0.78rem;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 10px;
 }
 
@@ -1400,6 +1427,7 @@ button {
 }
 
 .cert-list {
+  --accent-text: var(--invert-accent);
   counter-reset: cert;
   padding: 12px 28px;
   background: var(--ink);
@@ -1426,11 +1454,12 @@ button {
   font-family: var(--f-mono);
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---------- Contact ---------- */
 .contact-card {
+  --accent-text: var(--invert-accent);
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(32px, 5vw, 72px);
@@ -1469,7 +1498,7 @@ button {
 }
 
 .contact-title em {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-lead {
@@ -1497,7 +1526,7 @@ button {
 }
 
 .big-email:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .copy-btn {
@@ -1563,7 +1592,7 @@ button {
 }
 
 .cv-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-meta {
@@ -1594,7 +1623,7 @@ button {
 }
 
 .contact-meta a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Form */
@@ -1623,7 +1652,7 @@ button {
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background: color-mix(in srgb, var(--invert-ink) 9%, transparent);
 }
 
@@ -1642,12 +1671,12 @@ button {
 .field textarea:not(:placeholder-shown) + label {
   top: 8px;
   font-size: 0.72rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .field.has-error input,
 .field.has-error textarea {
-  border-color: #ff5d5d;
+  border-color: var(--invert-error);
 }
 
 .topics {
@@ -1694,7 +1723,7 @@ button {
 }
 
 .topics input:focus-visible + span {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -1710,7 +1739,7 @@ button {
 }
 
 .form-status.is-error {
-  color: #ff7a7a;
+  color: var(--invert-error);
 }
 
 /* =========================================================
@@ -1759,7 +1788,7 @@ button {
 }
 
 .to-top:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* =========================================================
@@ -1832,6 +1861,10 @@ button {
 
   .pill-btn {
     display: none;
+  }
+
+  .nav-contact {
+    display: block;
   }
 
   .nav-links {

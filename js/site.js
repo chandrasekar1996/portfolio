@@ -52,6 +52,8 @@
 		var section = document.querySelector(a.getAttribute('href'));
 		if (section) sectionObserver.observe(section);
 	});
+	// The hero has no nav link; observing it clears the highlight at the top
+	sectionObserver.observe(document.getElementById('top'));
 
 	// ---------- Live clock (India Standard Time) ----------
 	var clock = document.getElementById('clock');
@@ -99,13 +101,24 @@
 	var status = document.getElementById('form-status');
 	var TO = 'chandrasekar1996@gmail.com';
 
+	function setFieldError(input, hasError) {
+		input.parentNode.classList.toggle('has-error', hasError);
+		if (hasError) {
+			input.setAttribute('aria-invalid', 'true');
+			input.setAttribute('aria-describedby', 'form-status');
+		} else {
+			input.removeAttribute('aria-invalid');
+			input.removeAttribute('aria-describedby');
+		}
+	}
+
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var invalid = null;
 		['name', 'email', 'message'].forEach(function (name) {
 			var input = form.elements[name];
 			var ok = input.checkValidity() && input.value.trim() !== '';
-			input.parentNode.classList.toggle('has-error', !ok);
+			setFieldError(input, !ok);
 			if (!ok && !invalid) invalid = input;
 		});
 		if (invalid) {
@@ -127,6 +140,10 @@
 	});
 
 	form.addEventListener('input', function (e) {
-		e.target.parentNode.classList.remove('has-error');
+		setFieldError(e.target, false);
+		if (status.classList.contains('is-error') && !form.querySelector('.has-error')) {
+			status.textContent = '';
+			status.classList.remove('is-error');
+		}
 	});
 })();

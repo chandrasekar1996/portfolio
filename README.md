@@ -52,7 +52,7 @@ index.html        All page content
 css/site.css      Styles and light/dark theme tokens
 js/site.js        Theme toggle, menu, clock, scroll reveal, contact form
 resume/           Chandrasekar P.pdf (downloadable CV)
-images/           Favicons and README screenshots
+images/           Favicons, link-preview image and README screenshots
 ```
 
 ## Contact
