@@ -35,7 +35,7 @@ Conventions that span files:
 
 ## Resume
 
-`resume/Chandrasekar P.pdf` is the owner's own resume (supplied by them, not generated here). It is linked with the `download` attribute from the nav, hero, contact card and footer, and the contact card also has a "View" link. To update it, replace the file and keep the same name. Don't generate or rewrite the resume. Keep the experience, skills and certifications in `index.html` in sync with it, and update the "Updated <month>" text in `.cv-sub`.
+`resume/Chandrasekar P.pdf` is the owner's resume. The Dec 2026 version was rebuilt from their Canva original at their request, adding AI, backend and deployment work they confirmed. It is linked with the `download` attribute from the nav, hero, contact card and footer, and the contact card also has a "View" link. To update it, replace the file and keep the same name. Don't change the resume unless the owner asks. Keep the experience, skills and certifications in `index.html` in sync with it, and update the "Updated <month>" text in `.cv-sub`.
 
 ## Contact
 

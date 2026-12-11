@@ -494,6 +494,7 @@ button {
 .tile-intro h1 em {
   color: var(--accent-text);
   font-size: 1.08em;
+  white-space: nowrap;
 }
 
 .amp {
@@ -677,6 +678,7 @@ button {
 .marquee-set {
   gap: 32px;
   padding-right: 32px;
+  animation-duration: 42s;
 }
 
 .chip-track.reverse .chip-set {
@@ -1352,14 +1354,10 @@ button {
   border-radius: var(--radius);
 }
 
-/* 3 + 2 + 1 rows: the last group (tools & practices) is the longest */
-.skill-group:nth-child(4),
-.skill-group:nth-child(5) {
+/* 3 + 3 + 2 rows */
+.skill-group:nth-child(7),
+.skill-group:nth-child(8) {
   grid-column: span 3;
-}
-
-.skill-group:nth-child(6) {
-  grid-column: 1 / -1;
 }
 
 .skill-group h3 {
@@ -1844,8 +1842,8 @@ button {
   }
 
   .skill-group,
-  .skill-group:nth-child(4),
-  .skill-group:nth-child(5) {
+  .skill-group:nth-child(7),
+  .skill-group:nth-child(8) {
     grid-column: auto;
   }
 }
@@ -1961,10 +1959,6 @@ button {
 
   .skill-groups {
     grid-template-columns: 1fr;
-  }
-
-  .skill-group:nth-child(6) {
-    grid-column: auto;
   }
 
   .cv-box {

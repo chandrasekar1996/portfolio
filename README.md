@@ -1,6 +1,6 @@
 # Chandrasekar P — Portfolio
 
-Personal portfolio of **Chandrasekar P**, a Front-End Developer with 5+ years of experience building responsive, scalable web and mobile applications with React.js, React Native and TypeScript.
+Personal portfolio of **Chandrasekar P**, a Software Engineer with 5+ years in web and mobile apps (React.js, React Native, TypeScript), now working across frontend, backend and deployment with AI-assisted development.
 
 **Live site → [chandrasekar1996.github.io/portfolio](https://chandrasekar1996.github.io/portfolio/)** · **Résumé → [PDF](resume/Chandrasekar%20P.pdf)**
 
