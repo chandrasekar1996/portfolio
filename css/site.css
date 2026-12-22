@@ -1443,6 +1443,30 @@ button {
   border-bottom: 1px solid color-mix(in srgb, var(--bg) 16%, transparent);
 }
 
+.cert-list a {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.cert-go {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--bg) 60%, transparent);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.cert-list a:hover,
+.cert-list a:hover .cert-go {
+  color: var(--accent-text);
+}
+
+.cert-list a:hover .cert-go {
+  transform: translate(2px, -2px);
+}
+
 .cert-list li:last-child {
   border-bottom: none;
 }
