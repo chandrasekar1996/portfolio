@@ -11,7 +11,7 @@ Personal portfolio of **Chandrasekar P**, a Software Engineer with 5+ years in w
 
 ## Highlights
 
-- **Bento-grid hero**: intro, a rotating badge, a live Namakkal clock (IST), stats, and a scrolling "daily stack" of chips
+- **Bento-grid hero**: intro, a rotating badge, a live Bengaluru clock (IST), stats, and a scrolling "daily stack" of chips
 - **Light and dark themes**: follows the system setting by default, with a toggle that remembers the visitor's choice
 - **Illustrated project cards**: the mockups are drawn with CSS and inline SVG, with no image files
 - **Accordion experience timeline** built on native `<details>` elements, grouping each company's role progression into a single entry

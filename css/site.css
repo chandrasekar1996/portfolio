@@ -1160,7 +1160,8 @@ button {
   overflow: visible;
 }
 
-.visual-graph .edges path {
+.visual-graph .edges path,
+.visual-graph .edges circle {
   fill: none;
   stroke: var(--line-strong);
   stroke-width: 1.5;
@@ -1184,6 +1185,16 @@ button {
   font-size: 11px;
   fill: var(--ink-2);
   text-anchor: middle;
+}
+
+.visual-graph .runway rect {
+  fill: var(--accent);
+}
+
+.visual-graph .runway path {
+  stroke: var(--accent-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
 }
 
 .visual-graph .core circle {
